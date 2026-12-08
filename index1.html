@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARU SMART IDOL 2026 — สุ่มการ์ดคีย์เวิร์ด 20 ใบ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070605;
+      --bg-radial: #18130a;
+      --gold-light: #fff0b3;
+      --gold-main: #d4af37;
+      --gold-deep: #8c6618;
+      --gold-border: rgba(212, 175, 55, 0.45);
+      --slot-bg: rgba(212, 175, 55, 0.03);
+      --slot-border: rgba(212, 175, 55, 0.16);
+      --text-main: #f7ebd0;
+      --text-muted: #b8a472;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Prompt', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(140, 102, 24, 0.12), transparent 45%),
+        linear-gradient(180deg, #090705 0%, var(--bg-dark) 100%);
+      overflow-x: hidden;
+      position: relative;
+      padding: 24px 28px 48px;
+    }
+
+    /* ลวดลายแสงออร่าด้านหลังให้ดูขลังและมีมิติ */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* โลโก้มุมขวาบน ขนาดพอดี ไม่ใหญ่เกินไป แต่เห็นชัด */
+    .brand-corner {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px 6px 6px;
+      border-radius: 14px;
+      background: rgba(12, 10, 7, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(212, 175, 55, 0.12);
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .brand-corner:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 240, 179, 0.65);
+    }
+
+    .brand-logo-img {
+      height: 52px;
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.28));
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      padding-right: 4px;
+    }
+
+    .brand-meta .title {
+      font-family: 'Cinzel', 'Prompt', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-meta .year {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+    }
+
+    /* ส่วนหัวและปุ่มควบคุมด้านบน */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      max-width: 1240px;
+      margin: 0 auto 28px;
+      padding-right: 170px; /* กันพื้นที่ไม่ให้ชนโลโก้มุมขวาบน */
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-copy h1 {
+      font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: linear-gradient(120deg, #fff5cc 0%, #e5be4b 45%, #a67a1e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 24px rgba(212, 175, 55, 0.15);
+    }
+
+    .header-copy p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-reset {
+      cursor: pointer;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1a1204;
+      background: linear-gradient(135deg, #fff0b3 0%, #d4af37 55%, #9d7318 100%);
+      border: 1px solid rgba(255, 240, 179, 0.7);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.38);
+    }
+
+    .btn-reset:active {
+      transform: translateY(0);
+    }
+
+    /* ตารางไพ่ 20 ใบ (5 คอลัมน์ x 4 แถว) */
+    .deck-grid {
+      position: relative;
+      z-index: 10;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    /* ช่องที่เว้นไว้เมื่อไพ่ใบนั้นถูกเล่น/เปิดไปแล้ว */
+    .card-slot {
+      aspect-ratio: 2.5 / 3.55; /* สัดส่วนไพ่มาตรฐาน */
+      border-radius: 16px;
+      background: var(--slot-bg);
+      border: 1.5px dashed var(--slot-border);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
+      position: relative;
+      perspective: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ป้ายบอกตำแหน่งช่องที่เว้นไว้ */
+    .card-slot::after {
+      content: "SLOT #" attr(data-slot-number);
+      font-family: 'Cinzel', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: rgba(212, 175, 55, 0.22);
+      pointer-events: none;
+    }
+
+    .card-slot.played::after {
+      content: "USED #" attr(data-slot-number);
+      color: rgba(212, 175, 55, 0.28);
+    }
+
+    /* ตัวไพ่ 3D */
+    .playing-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .card-slot:not(.played) .playing-card:hover {
+      transform: translateY(-7px) scale(1.015);
+    }
+
+    .playing-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    /* เมื่อเล่นไพ่เสร็จแล้ว ให้ซ่อนตัวไพ่เพื่อเว้นช่องของไพ่นั้นไว้ */
+    .card-slot.played .playing-card {
+      opacity: 0;
+      pointer-events: none;
+      transform: rotateY(180deg) scale(0.92);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* ด้านหลังไพ่ (ขลัง หรู มีกรอบทองและลวดลายสมมาตรแบบไพ่) */
+    .card-back {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.16), transparent 68%),
+        linear-gradient(155deg, #1b1509 0%, #0d0b07 52%, #171208 100%);
+      border: 1.5px solid var(--gold-border);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.72),
+        inset 0 0 0 1px rgba(255, 240, 179, 0.14);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-back-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(212, 175, 55, 0.055) 0px,
+          rgba(212, 175, 55, 0.055) 2px,
+          transparent 2px,
+          transparent 10px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(212, 175, 55, 0.055) 0px,
+          rgba(212, 175, 55, 0.055) 2px,
+          transparent 2px,
+          transparent 10px
+        );
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+    }
+
+    /* มุมประดับสไตล์ไพ่ */
+    .corner-mark {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(255, 240, 179, 0.72);
+    }
+
+    .corner-mark.bottom {
+      transform: rotate(180deg);
+    }
+
+    .card-center-emblem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .crown-glyph {
+      font-size: 1.35rem;
+      color: var(--gold-main);
+      text-shadow: 0 0 14px rgba(212, 175, 55, 0.55);
+      line-height: 1;
+    }
+
+    .card-number {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.65rem, 2.4vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff6cf 0%, #dfb63f 55%, #996e14 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(212, 175, 55, 0.25));
+    }
+
+    .card-sub-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(247, 235, 208, 0.52);
+    }
+
+    /* ด้านหน้าไพ่ (แสดงคีย์เวิร์ดตอนพลิก) */
+    .card-front {
+      transform: rotateY(180deg);
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 240, 179, 0.16), transparent 60%),
+        linear-gradient(160deg, #241b09 0%, #120e06 55%, #1e1608 100%);
+      border: 1.5px solid rgba(255, 240, 179, 0.65);
+      box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.78),
+        0 0 24px rgba(212, 175, 55, 0.22);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .card-front-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .front-header {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-main);
+    }
+
+    .keyword-text {
+      font-size: clamp(0.98rem, 1.45vw, 1.32rem);
+      font-weight: 700;
+      line-height: 1.38;
+      color: #fff6d6;
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.35);
+      padding: 0 4px;
+    }
+
+    .front-footer {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* โมดอลแสดงการ์ดที่กำลังเล่น/เปิดอยู่ */
+    .stage-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 3, 2, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .stage-backdrop.active {
+      display: flex;
+    }
+
+    .stage-card {
+      width: min(340px, 86vw);
+      aspect-ratio: 2.5 / 3.65;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255, 240, 179, 0.2), transparent 62%),
+        linear-gradient(160deg, #291f0b 0%, #110d06 58%, #211808 100%);
+      border: 2px solid rgba(255, 240, 179, 0.78);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.9),
+        0 0 45px rgba(212, 175, 55, 0.28);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.88) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .stage-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stage-badge {
+      font-family: 'Cinzel', 'Prompt', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--gold-main);
+    }
+
+    .stage-crown {
+      font-size: 2rem;
+      color: var(--gold-light);
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.65);
+    }
+
+    .stage-keyword {
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: #fff8de;
+      text-shadow: 0 3px 18px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-finish-card {
+      cursor: pointer;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #191103;
+      background: linear-gradient(135deg, #fff2bd 0%, #d4af37 55%, #9c7116 100%);
+      border: 1px solid rgba(255, 244, 196, 0.85);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.32);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-finish-card:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    /* ปรับหน้าจอสำหรับแท็บเล็ตและมือถือ */
+    @media (max-width: 1024px) {
+      .deck-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 16px 14px 36px;
+      }
+
+      .brand-corner {
+        top: 10px;
+        right: 12px;
+        padding: 5px 8px 5px 5px;
+      }
+
+      .brand-logo-img {
+        height: 38px;
+        max-width: 88px;
+      }
+
+      .brand-meta .title {
+        font-size: 9.5px;
+      }
+
+      .top-bar {
+        padding-right: 0;
+        margin-top: 46px;
+        margin-bottom: 20px;
+      }
+
+      .deck-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- โลโก้มุมขวาบน (เปลี่ยน src เป็นพาธไฟล์โลโก้ของคุณ เช่น ./logo-aru-smart-idol-2026.png) -->
+  <div class="brand-corner" aria-label="ARU SMART IDOL 2026">
+    <img
+      id="brandLogo"
+      class="brand-logo-img"
+      src="logo.png"
+      alt="ARU SMART IDOL 2026 Logo"
+    />
+    <div class="brand-meta">
+      <span class="title">ARU SMART IDOL</span>
+      <span class="year">2026</span>
+    </div>
+  </div>
+
+  <!-- ส่วนหัวและปุ่มควบคุม -->
+  <header class="top-bar">
+    <div class="header-copy">
+      <h1>สุ่มการ์ดคีย์เวิร์ด 20 ใบ</h1>
+      <p>เลือกไพ่เพื่อเปิดคีย์เวิร์ด เมื่อเล่นจบใบนั้นจะเว้นช่องไว้บนกระดาน</p>
+    </div>
+
+    <div class="controls">
+      <div class="status-pill" id="statusCounter">เหลือไพ่ 20 / 20 ใบ</div>
+      <button type="button" class="btn-reset" id="resetBtn">รีเซ็ต / เริ่มใหม่</button>
+    </div>
+  </header>
+
+  <!-- กระดานไพ่ 20 ช่อง -->
+  <main class="deck-grid" id="deckGrid"></main>
+
+  <!-- หน้าต่างโฟกัสตอนเล่นไพ่ใบที่เลือก -->
+  <div class="stage-backdrop" id="stageBackdrop" role="dialog" aria-modal="true">
+    <div class="stage-card">
+      <div class="stage-inner">
+        <div class="stage-badge" id="stageCardNo">CARD #01</div>
+        <div>
+          <div class="stage-crown">♛</div>
+          <div class="stage-keyword" id="stageKeyword">ทัศนคติ</div>
+        </div>
+        <button type="button" class="btn-finish-card" id="finishCardBtn">
+          เล่นไพ่ใบนี้เสร็จสิ้น (เว้นช่อง)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // รายการคีย์เวิร์ดทั้ง 20 ใบ (สามารถแก้คำหรือสลับตำแหน่งได้ตามต้องการ)
+    const KEYWORDS = [
+      "ทัศนคติ",
+      "ความรับผิดชอบต่อสังคม",
+      "ความเหลื่อมล้ำ",
+      "วิสัยทัศน์",
+      "ความท้าทาย",
+      "การพัฒนาท้องถิ่น",
+      "ความล้มเหลว",
+      "ปัญญาประดิษฐ์/AI",
+      "จิตสาธารณะ",
+      "การรู้เท่าทันสื่อ",
+      "ความสำเร็จ",
+      "การเรียนรู้ตลอดชีวิต",
+      "เป้าหมายชีวิต",
+      "การเปลี่ยนแปลง",
+      "ภาวะผู้นำ",
+      "การสื่อสาร",
+      "ความคิดสร้างสรรค์",
+      "เทคโนโลยี",
+      "ความเสียสละ",
+      "ความเท่าเทียม"
+    ];
+
+    const deckGrid = document.getElementById("deckGrid");
+    const statusCounter = document.getElementById("statusCounter");
+    const resetBtn = document.getElementById("resetBtn");
+    const stageBackdrop = document.getElementById("stageBackdrop");
+    const stageCardNo = document.getElementById("stageCardNo");
+    const stageKeyword = document.getElementById("stageKeyword");
+    const finishCardBtn = document.getElementById("finishCardBtn");
+
+    let activeSlotIndex = null;
+    const playedSlots = new Set();
+
+    function formatCardNum(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function updateCounter() {
+      const remaining = KEYWORDS.length - playedSlots.size;
+      statusCounter.textContent = `เหลือไพ่ ${remaining} / ${KEYWORDS.length} ใบ`;
+    }
+
+    function openStageForCard(index) {
+      if (playedSlots.has(index)) return;
+      activeSlotIndex = index;
+
+      const cardEl = document.querySelector(`.playing-card[data-index="${index}"]`);
+      if (cardEl) {
+        cardEl.classList.add("is-flipped");
+      }
+
+      stageCardNo.textContent = `CARD #${formatCardNum(index + 1)}`;
+      stageKeyword.textContent = KEYWORDS[index];
+      stageBackdrop.classList.add("active");
+    }
+
+    function completeActiveCard() {
+      if (activeSlotIndex === null) return;
+
+      const slotEl = document.querySelector(`.card-slot[data-slot-number="${activeSlotIndex + 1}"]`);
+      playedSlots.add(activeSlotIndex);
+
+      if (slotEl) {
+        slotEl.classList.add("played");
+      }
+
+      stageBackdrop.classList.remove("active");
+      activeSlotIndex = null;
+      updateCounter();
+    }
+
+    function renderDeck() {
+      deckGrid.innerHTML = "";
+      playedSlots.clear();
+      activeSlotIndex = null;
+
+      KEYWORDS.forEach((keyword, idx) => {
+        const cardNum = idx + 1;
+        const formatted = formatCardNum(cardNum);
+
+        const slot = document.createElement("div");
+        slot.className = "card-slot";
+        slot.dataset.slotNumber = cardNum;
+
+        slot.innerHTML = `
+          <div class="playing-card" data-index="${idx}" role="button" tabindex="0" aria-label="ไพ่หมายเลข ${cardNum}">
+            <!-- ด้านหลังไพ่ -->
+            <div class="card-face card-back">
+              <div class="card-back-inner">
+                <div class="corner-mark">
+                  <span>${formatted}</span>
+                  <span>♛</span>
+                </div>
+                <div class="card-center-emblem">
+                  <span class="crown-glyph">♛</span>
+                  <span class="card-number">${cardNum}</span>
+                  <span class="card-sub-tag">SMART IDOL</span>
+                </div>
+                <div class="corner-mark bottom">
+                  <span>${formatted}</span>
+                  <span>♛</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ด้านหน้าไพ่ -->
+            <div class="card-face card-front">
+              <div class="card-front-frame">
+                <div class="front-header">KEYWORD #${formatted}</div>
+                <div class="keyword-text">${keyword}</div>
+                <div class="front-footer">ARU SMART IDOL 2026</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const cardEl = slot.querySelector(".playing-card");
+        cardEl.addEventListener("click", () => openStageForCard(idx));
+        cardEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openStageForCard(idx);
+          }
+        });
+
+        deckGrid.appendChild(slot);
+      });
+
+      updateCounter();
+    }
+
+    finishCardBtn.addEventListener("click", completeActiveCard);
+
+    // คลิกพื้นหลังมืดนอกการ์ดเพื่อจบการเล่นไพ่ใบนั้นและเว้นช่องไว้เช่นกัน
+    stageBackdrop.addEventListener("click", (e) => {
+      if (e.target === stageBackdrop) {
+        completeActiveCard();
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      stageBackdrop.classList.remove("active");
+      renderDeck();
+    });
+
+    renderDeck();
+  </script>
+</body>
+</html>
